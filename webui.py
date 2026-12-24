@@ -109,8 +109,10 @@ else:
 i18n = I18nAuto(language="Auto")
 MODE = 'local'
 
-# Download example audio files if missing
-ensure_examples_available()
+# Download example audio files if missing. The local launcher runs fully
+# offline and users provide their own reference audio, so skip network samples.
+if os.environ.get("HF_HUB_OFFLINE") != "1":
+    ensure_examples_available()
 
 LOW_VRAM_THRESHOLD_GB = 10.0
 
